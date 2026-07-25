@@ -3,7 +3,12 @@ import pandas as pd
 import sqlite3
 import plotly.express as px
 import plotly.graph_objects as go
+import os
+import subprocess
 
+# Check if the SQLite database file exists; if not, run database.py to create and populate it
+if not os.path.exists("stocks.db"):  # Replace "stocks.db" with whatever your database file is named
+    import database
 # Page Configuration
 st.set_page_config(
     page_title="FinPulse Pro | Market Terminal",
